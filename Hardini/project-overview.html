@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardini - Farmer's Digital Companion - Project Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 15px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .nav-tab.active {
+            background: #2E7D32;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: #f0f0f0;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            color: #2E7D32;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #4CAF50;
+        }
+
+        .section h3 {
+            color: #1976D2;
+            font-size: 1.5rem;
+            margin: 20px 0 15px 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #bbdefb;
+        }
+
+        .tech-item h4 {
+            color: #1976D2;
+            margin-bottom: 8px;
+        }
+
+        .file-structure {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .file-item {
+            margin: 5px 0;
+        }
+
+        .folder {
+            color: #1976D2;
+            font-weight: bold;
+        }
+
+        .file {
+            color: #333;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .command {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            display: inline-block;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 Hardini</h1>
+            <div class="subtitle">Farmer's Digital Companion - Project Overview</div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">📋 Overview</button>
+            <button class="nav-tab" onclick="showTab('features')">🚀 Features</button>
+            <button class="nav-tab" onclick="showTab('tech')">🛠️ Tech Stack</button>
+            <button class="nav-tab" onclick="showTab('structure')">📁 Project Structure</button>
+            <button class="nav-tab" onclick="showTab('setup')">⚙️ Setup & Run</button>
+            <button class="nav-tab" onclick="showTab('screens')">📱 App Screens</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="section">
+                <h2>🌾 Project Overview</h2>
+                <p><strong>Hardini</strong> is a comprehensive multilingual mobile application designed specifically for Indian farmers, providing real-time advisory, crop management, government scheme updates, and direct market access.</p>
+                
+                <div class="highlight">
+                    <strong>🎯 Mission:</strong> Empowering farmers with digital technology to improve agricultural productivity and livelihoods.
+                </div>
+
+                <h3>📱 App Type</h3>
+                <p>This is a <strong>React Native</strong> mobile application that can run on both Android and iOS devices.</p>
+
+                <h3>🌍 Target Users</h3>
+                <p>Indian farmers who need digital solutions for:</p>
+                <ul>
+                    <li>Crop advisory and weather information</li>
+                    <li>Government scheme access</li>
+                    <li>Agricultural marketplace</li>
+                    <li>Community connection</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Features Tab -->
+        <div id="features" class="tab-content">
+            <div class="section">
+                <h2>🚀 Core Features</h2>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>👤 Onboarding & Profiles</h3>
+                        <ul>
+                            <li>Farmer registration with Aadhaar/mobile verification</li>
+                            <li>Multi-language support (12+ Indian languages)</li>
+                            <li>Comprehensive profile setup with farming details</li>
+                            <li>Land size, crop preferences, and experience tracking</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>🤖 AI-based Crop & Weather Advisory</h3>
+                        <ul>
+                            <li>Personalized crop guidance based on location and weather</li>
+                            <li>Real-time weather forecasts with 5-day predictions</li>
+                            <li>Pest and disease alerts with severity indicators</li>
+                            <li>Farming tips and best practices</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>🏛️ Government Schemes & Subsidies</h3>
+                        <ul>
+                            <li>Real-time information on government schemes</li>
+                            <li>Region and state-specific filters</li>
+                            <li>Direct application submission</li>
+                            <li>Application status tracking</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>💬 Communication & Support</h3>
+                        <ul>
+                            <li>Live expert consultation booking</li>
+                            <li>WhatsApp chatbot integration</li>
+                            <li>Comprehensive FAQ system</li>
+                            <li>Multi-language support for all communications</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>🛒 Agri-Marketplace</h3>
+                        <ul>
+                            <li>Buy/sell seeds, fertilizers, and equipment</li>
+                            <li>Direct crop selling to buyers/FPOs</li>
+                            <li>Real-time market rates and trends</li>
+                            <li>Seller ratings and reviews</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>📱 Social Features - Reels</h3>
+                        <ul>
+                            <li>Instagram-style reels for farmers</li>
+                            <li>Share farming techniques and experiences</li>
+                            <li>Connect with other farmers</li>
+                            <li>Category-based content filtering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack Tab -->
+        <div id="tech" class="tab-content">
+            <div class="section">
+                <h2>🛠️ Technical Stack</h2>
+
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <h4>📱 Frontend Framework</h4>
+                        <p><strong>React Native 0.72.6</strong> - Cross-platform mobile development</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>🧭 Navigation</h4>
+                        <p><strong>React Navigation 6</strong> - Navigation management with drawer, tabs, and stack</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>🎨 UI Components</h4>
+                        <p><strong>React Native Paper</strong> - Material Design components<br>
+                        <strong>React Native Elements</strong> - Additional UI components</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>🌐 State Management</h4>
+                        <p><strong>React Context API</strong> - Global state management<br>
+                        <strong>AsyncStorage</strong> - Local data persistence</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>🌍 Internationalization</h4>
+                        <p><strong>i18next</strong> - Multi-language support<br>
+                        <strong>react-i18next</strong> - React integration<br>
+                        <strong>react-native-localize</strong> - Device language detection</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>✨ UI/UX Enhancements</h4>
+                        <p><strong>LinearGradient</strong> - Beautiful gradient backgrounds<br>
+                        <strong>Lottie</strong> - Smooth animations<br>
+                        <strong>React Native Vector Icons</strong> - Icon library</p>
+                    </div>
+                </div>
+
+                <h3>🔧 Additional Libraries</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <h4>📸 Media & Camera</h4>
+                        <p>Image Picker, Camera Integration, Video, QR Code Scanner</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>🗺️ Maps & Location</h4>
+                        <p>Google Maps, Geolocation, Background Location</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>📊 Data Visualization</h4>
+                        <p>Charts, SVG, Progress Indicators</p>
+                    </div>
+
+                    <div class="tech-item">
+                        <h4>🔐 Security & Storage</h4>
+                        <p>Keychain, Biometrics, SQLite, File System</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Structure Tab -->
+        <div id="structure" class="tab-content">
+            <div class="section">
+                <h2>📁 Project Structure</h2>
+                
+                <div class="file-structure">
+                    <div class="file-item"><span class="folder">Hardini/</span></div>
+                    <div class="file-item">├── <span class="file">app.json</span></div>
+                    <div class="file-item">├── <span class="file">package.json</span></div>
+                    <div class="file-item">├── <span class="file">index.js</span></div>
+                    <div class="file-item">├── <span class="file">metro.config.js</span></div>
+                    <div class="file-item">├── <span class="file">babel.config.js</span></div>
+                    <div class="file-item">├── <span class="file">README.md</span></div>
+                    <div class="file-item">├── <span class="folder">assets/</span></div>
+                    <div class="file-item">│   └── <span class="folder">animations/</span></div>
+                    <div class="file-item">│       └── <span class="file">farming-loading.json</span></div>
+                    <div class="file-item">└── <span class="folder">src/</span></div>
+                    <div class="file-item">    ├── <span class="file">App.js</span></div>
+                    <div class="file-item">    ├── <span class="folder">components/</span></div>
+                    <div class="file-item">    │   └── <span class="folder">navigation/</span></div>
+                    <div class="file-item">    │       ├── <span class="file">CustomDrawerContent.js</span></div>
+                    <div class="file-item">    │       └── <span class="file">CustomTabBar.js</span></div>
+                    <div class="file-item">    ├── <span class="folder">contexts/</span></div>
+                    <div class="file-item">    │   ├── <span class="file">AuthContext.js</span></div>
+                    <div class="file-item">    │   ├── <span class="file">LanguageContext.js</span></div>
+                    <div class="file-item">    │   └── <span class="file">ThemeContext.js</span></div>
+                    <div class="file-item">    ├── <span class="folder">screens/</span></div>
+                    <div class="file-item">    │   ├── <span class="folder">auth/</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">AadhaarVerificationScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">LanguageSelectionScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">LoginScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">ProfileSetupScreen.js</span></div>
+                    <div class="file-item">    │   │   └── <span class="file">RegisterScreen.js</span></div>
+                    <div class="file-item">    │   ├── <span class="folder">main/</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">AdvisoryScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">HomeScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">MarketplaceScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">ProfileScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">ReelsScreen.js</span></div>
+                    <div class="file-item">    │   │   ├── <span class="file">SchemesScreen.js</span></div>
+                    <div class="file-item">    │   │   └── <span class="file">SupportScreen.js</span></div>
+                    <div class="file-item">    │   ├── <span class="file">OnboardingScreen.js</span></div>
+                    <div class="file-item">    │   └── <span class="file">SplashScreen.js</span></div>
+                    <div class="file-item">    ├── <span class="folder">theme/</span></div>
+                    <div class="file-item">    │   └── <span class="file">index.js</span></div>
+                    <div class="file-item">    └── <span class="folder">utils/</span></div>
+                    <div class="file-item">        └── <span class="file">storage.js</span></div>
+                </div>
+
+                <h3>📱 Navigation Structure</h3>
+                <div class="code-block">
+App
+├── Splash Screen
+├── Onboarding Flow
+│   ├── Language Selection
+│   └── Feature Introduction
+├── Authentication
+│   ├── Login
+│   ├── Registration
+│   ├── Aadhaar Verification
+│   └── Profile Setup
+└── Main App (Drawer Navigation)
+    ├── Home Dashboard
+    ├── Crop Advisory
+    ├── Government Schemes
+    ├── Marketplace
+    ├── Reels
+    ├── Profile
+    └── Support
+                </div>
+            </div>
+        </div>
+
+        <!-- Setup & Run Tab -->
+        <div id="setup" class="tab-content">
+            <div class="section">
+                <h2>⚙️ Setup & Run Instructions</h2>
+
+                <h3>📋 Prerequisites</h3>
+                <div class="warning">
+                    <strong>⚠️ Required Software:</strong>
+                    <ul>
+                        <li>Node.js (v16 or higher)</li>
+                        <li>React Native CLI</li>
+                        <li>Android Studio (for Android development)</li>
+                        <li>JDK 11 or higher</li>
+                    </ul>
+                </div>
+
+                <h3>🚀 Step-by-Step Setup</h3>
+
+                <h4>1. Install Dependencies</h4>
+                <div class="command">npm install</div>
+                <p>This installs all required packages listed in package.json</p>
+
+                <h4>2. Start Metro Bundler</h4>
+                <div class="command">npm start</div>
+                <p>This starts the React Native development server</p>
+
+                <h4>3. Run on Android Device/Emulator</h4>
+                <div class="command">npm run android</div>
+                <p>This builds and launches the app on Android</p>
+
+                <h3>🔧 Alternative Commands</h3>
+                <div class="code-block">
+# Start Metro bundler
+npx react-native start
+
+# Run on Android
+npx react-native run-android
+
+# Run on iOS (macOS only)
+npx react-native run-ios
+                </div>
+
+                <h3>📱 Available Scripts</h3>
+                <div class="code-block">
+{
+  "android": "react-native run-android",
+  "ios": "react-native run-ios",
+  "start": "react-native start",
+  "test": "jest",
+  "lint": "eslint .",
+  "build:android": "cd android && ./gradlew assembleRelease",
+  "build:ios": "cd ios && xcodebuild -workspace Hardini.xcworkspace -scheme Hardini -configuration Release"
+}
+                </div>
+
+                <h3>🛠️ Troubleshooting</h3>
+                <div class="highlight">
+                    <strong>🔍 Common Issues & Solutions:</strong>
+                    <ul>
+                        <li><strong>Build errors:</strong> Try cleaning the project with <code>cd android && ./gradlew clean</code></li>
+                        <li><strong>Metro bundler issues:</strong> Clear cache with <code>npx react-native start --reset-cache</code></li>
+                        <li><strong>Android device not detected:</strong> Ensure USB debugging is enabled and device is connected</li>
+                        <li><strong>Dependencies issues:</strong> Delete node_modules and package-lock.json, then run <code>npm install</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Screens Tab -->
+        <div id="screens" class="tab-content">
+            <div class="section">
+                <h2>📱 App Screens & Features</h2>
+
+                <h3>🔐 Authentication Flow</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🎬 Splash Screen</h4>
+                        <p>App branding with loading animation using Lottie</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌍 Language Selection</h4>
+                        <p>12+ Indian languages with search functionality</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🔑 Login</h4>
+                        <p>Phone number and password authentication</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📝 Registration</h4>
+                        <p>Comprehensive farmer profile setup</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🆔 Aadhaar Verification</h4>
+                        <p>OCR camera + manual input options</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⚙️ Profile Setup</h4>
+                        <p>Farming preferences and goals configuration</p>
+                    </div>
+                </div>
+
+                <h3>🏠 Main App Screens</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>🏠 Home Dashboard</h4>
+                        <p>Weather info, quick actions, crop advisory summary</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🌾 Crop Advisory</h4>
+                        <p>Weather forecasts, pest alerts, farming tips</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🏛️ Government Schemes</h4>
+                        <p>Search, filter, and apply for agricultural schemes</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🛒 Marketplace</h4>
+                        <p>Buy/sell agricultural products and equipment</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📱 Reels</h4>
+                        <p>Social content sharing for farmers</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>👤 Profile</h4>
+                        <p>User information, settings, and preferences</p>
+                    </div>
+                </div>
+
+                <h3>🌍 Language Support</h3>
+                <div class="success">
+                    <strong>✅ Supported Languages:</strong> English, Hindi, Marathi, Punjabi, Bengali, Telugu, Tamil, Gujarati, Kannada, Malayalam, Odia, Assamese
+                </div>
+
+                <h3>🎨 Theme System</h3>
+                <div class="highlight">
+                    <strong>🎨 Design Features:</strong>
+                    <ul>
+                        <li>Light and dark theme support</li>
+                        <li>System theme detection</li>
+                        <li>Custom agriculture-themed color palette</li>
+                        <li>Consistent spacing and typography scales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
